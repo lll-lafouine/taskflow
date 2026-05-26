@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 import TaskCard from "../components/TaskCard";
 import TaskForm from "../components/TaskForm";
 
 function Dashboard() {
 
-  const [tasks, setTasks] = useState(() => {
+  const [tasks, setTasks] = useLocalStorage(
+  "taskflow_data",
+  []
+)
 
   const savedTasks = localStorage.getItem("taskflow_data")
 
